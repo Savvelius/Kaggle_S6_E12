@@ -53,7 +53,7 @@ def get_blend_probs(train_data, y, test_data):
 
     return blend_probs
 
-def save_result(probs, path = 'submission_lgb_xgb.csv'):
+def save_result(probs, path = 'data/submission_lgb_xgb.csv'):
     result = pd.DataFrame({
         'id' : test_id.values,
         'attrition' : blend_probs
