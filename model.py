@@ -53,10 +53,10 @@ def get_blend_probs(train_data, y, test_data):
 
     return blend_probs
 
-def save_result(probs, path = 'data/submission_lgb_xgb.csv'):
+def save_result(test_ids, probs, path='data/submission_lgb_xgb.csv'):
     result = pd.DataFrame({
-        'id' : test_id.values,
-        'attrition' : blend_probs
+        'id' : test_ids.values,
+        'attrition' : probs
     })
 
     result.to_csv(path, index=False)
@@ -78,4 +78,4 @@ if __name__ == '__main__':
         test_data[col] = pd.Categorical(test_data[col], categories=train_data[col].cat.categories)
 
     blend_probs = get_blend_probs(train_data, y, test_data)
-    save_result(blend_probs)
+    save_result(test_id, blend_probs)
